@@ -175,7 +175,8 @@ while pos >= 0:
     sock.send(b"Z")
     try:
         sock.recv(1 << 20, MSG_DONTWAIT)
-    except OSError:
+    except OSError as os_error:
+        print(os_error)
         pass
 
     # If the deterministic route made no progress this pass, drop to the race route.
