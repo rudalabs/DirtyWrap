@@ -135,6 +135,7 @@ def first_wrong_byte():
 deterministic = True
 pos = first_wrong_byte()
 while pos >= 0:
+    print("Current pos:", pos)
     # Do at most one page's worth, and never straddle a page boundary.
     n = min(len(PAYLOAD) - pos, 4096 - (entry_off + pos) % 4096)
 
